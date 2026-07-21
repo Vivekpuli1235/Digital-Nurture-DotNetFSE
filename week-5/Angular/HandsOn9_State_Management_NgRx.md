@@ -1,15 +1,5 @@
 # Hands-On 9: State Management — NgRx Store, Actions, Reducers, Effects & Selectors
 
-**Goal:** Implement Redux-pattern state management in Angular using `@ngrx/store`, `@ngrx/effects`, and `@ngrx/selectors`.
-
-**Steps:**
-1. Install NgRx packages: `npm install @ngrx/store @ngrx/effects @ngrx/entity @ngrx/store-devtools`.
-2. Define actions (`course.actions.ts`).
-3. Define course reducer (`course.reducer.ts`).
-4. Define course selectors (`course.selectors.ts`).
-5. Define course effects (`course.effects.ts`).
-6. Integrate NgRx store into `CourseListComponent`.
-
 ```bash
 npm install @ngrx/store @ngrx/effects @ngrx/entity @ngrx/store-devtools
 ```

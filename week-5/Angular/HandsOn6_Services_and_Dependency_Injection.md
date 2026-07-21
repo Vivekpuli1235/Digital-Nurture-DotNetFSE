@@ -1,14 +1,5 @@
 # Hands-On 6: Services & Dependency Injection
 
-**Goal:** Create Angular services (`CourseService`, `EnrollmentService`), manage shared state between components, and demonstrate service-to-service injection and component-level providers.
-
-**Steps:**
-1. Create `Course` interface model.
-2. Generate `CourseService` (`services/course.service.ts`) with root scope (`providedIn: 'root'`).
-3. Generate `EnrollmentService` (`services/enrollment.service.ts`) with root scope.
-4. Inject `CourseService` into `EnrollmentService`, `CourseListComponent`, and `HomeComponent`.
-5. Demonstrate component-level providers with `NotificationService` inside `NotificationComponent`.
-
 ```bash
 ng generate service services/course
 ng generate service services/enrollment

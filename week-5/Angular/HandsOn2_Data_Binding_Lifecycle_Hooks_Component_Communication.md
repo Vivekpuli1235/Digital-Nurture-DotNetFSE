@@ -1,13 +1,5 @@
 # Hands-On 2: Data Binding, Lifecycle Hooks & Component Communication
 
-**Goal:** Implement interpolation, property binding, event binding, two-way binding, lifecycle hooks (`ngOnInit`, `ngOnDestroy`, `ngOnChanges`), and `@Input`/`@Output` parent-child communication.
-
-**Steps:**
-1. Implement bindings in `HomeComponent` (interpolation, `[disabled]`, `(click)`, `[(ngModel)]`).
-2. Implement lifecycle hooks `ngOnInit` and `ngOnDestroy` in `HomeComponent`.
-3. Create `CourseCardComponent` with `@Input() course` and `@Output() enrollRequested`.
-4. Render multiple `CourseCardComponent` instances in `CourseListComponent` passing inputs and handling outputs.
-
 ```typescript
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -25,13 +17,9 @@ export class HomeComponent implements OnInit, OnDestroy {
   message: string = '';
   searchTerm: string = '';
 
-  ngOnInit(): void {
-    console.log('HomeComponent initialised — courses loaded');
-  }
+  ngOnInit(): void {}
 
-  ngOnDestroy(): void {
-    console.log('HomeComponent destroyed');
-  }
+  ngOnDestroy(): void {}
 
   onEnrollClick(): void {
     this.message = 'Enrollment opened!';
@@ -65,9 +53,7 @@ export class CourseCardComponent implements OnChanges {
   @Input() course!: { id: number; name: string; code: string; credits: number };
   @Output() enrollRequested = new EventEmitter<number>();
 
-  ngOnChanges(changes: SimpleChanges): void {
-    console.log('Course input changed:', changes['course'].previousValue, '=>', changes['course'].currentValue);
-  }
+  ngOnChanges(changes: SimpleChanges): void {}
 
   onEnroll(): void {
     this.enrollRequested.emit(this.course.id);
@@ -108,7 +94,6 @@ export class CourseListComponent {
   selectedCourseId: number | null = null;
 
   onEnroll(courseId: number): void {
-    console.log('Enrolling in course: ' + courseId);
     this.selectedCourseId = courseId;
   }
 }

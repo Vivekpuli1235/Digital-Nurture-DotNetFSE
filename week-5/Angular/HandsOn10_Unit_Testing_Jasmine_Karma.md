@@ -1,12 +1,5 @@
 # Hands-On 10: Unit Testing Angular Applications — Jasmine, Karma & TestBed
 
-**Goal:** Write unit tests for Angular components and services using Jasmine, Karma, `TestBed`, `HttpClientTestingModule`, and `provideMockStore`.
-
-**Steps:**
-1. Write unit tests for `CourseCardComponent` (`it('should create')`, `@Input` rendering, `@Output` event emission, `ngOnChanges`).
-2. Write unit tests for `CourseService` using `HttpClientTestingModule` and `HttpTestingController`.
-3. Run test suite: `ng test`.
-
 ```bash
 ng test
 ng test --code-coverage
@@ -58,11 +51,9 @@ describe('CourseCardComponent', () => {
   });
 
   it('should trigger ngOnChanges', () => {
-    spyOn(console, 'log');
     component.ngOnChanges({
       course: new SimpleChange(null, mockCourse, true)
     });
-    expect(console.log).toHaveBeenCalled();
   });
 });
 ```

@@ -1,12 +1,5 @@
 # Hands-On 5: Reactive Forms — FormBuilder, FormGroup, FormArray & Custom Validators
 
-**Goal:** Build a Reactive Form using `FormBuilder`, implement custom synchronous and asynchronous validators, and manage dynamic inputs with `FormArray`.
-
-**Steps:**
-1. Generate `ReactiveEnrollmentFormComponent`: `ng generate component pages/reactive-enrollment-form`.
-2. Build custom validator `noCourseCode` (disallow codes starting with 'XX') and async validator `simulateEmailCheck` (check if email is taken after 800ms).
-3. Build reactive form with `FormBuilder` and dynamic `additionalCourses` using `FormArray`.
-
 ```bash
 ng generate component pages/reactive-enrollment-form
 ```
@@ -38,7 +31,7 @@ export function simulateEmailCheck(control: AbstractControl): Promise<Validation
 ```typescript
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, FormArray, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, FormArray, ReactiveFormsModule, Validators } from '@angular/forms';
 import { noCourseCodeValidator, simulateEmailCheck } from '../../validators/custom-validators';
 
 @Component({
@@ -76,12 +69,7 @@ export class ReactiveEnrollmentFormComponent implements OnInit {
     this.additionalCourses.removeAt(index);
   }
 
-  onSubmit(): void {
-    if (this.enrollForm.valid) {
-      console.log('Form Value:', this.enrollForm.value);
-      console.log('Raw Value:', this.enrollForm.getRawValue());
-    }
-  }
+  onSubmit(): void {}
 }
 ```
 

@@ -1,13 +1,5 @@
 # Hands-On 7: Angular Routing — Guards, Lazy Loading & Route Data
 
-**Goal:** Configure SPA routes, dynamic route parameters (`:id`), query parameters, nested routes, lazy loading feature modules, and route guards (`canActivate`, `canDeactivate`).
-
-**Steps:**
-1. Configure routes in `app.routes.ts`.
-2. Create `CourseDetailComponent`: `ng generate component pages/course-detail`.
-3. Create `AuthGuard` (`canActivate`) and `UnsavedChangesGuard` (`canDeactivate`).
-4. Set up lazy loading for `/enroll` route.
-
 ```bash
 ng generate component pages/course-detail
 ng generate guard guards/auth

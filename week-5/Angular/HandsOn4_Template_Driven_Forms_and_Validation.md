@@ -1,14 +1,5 @@
 # Hands-On 4: Template-Driven Forms & Validation
 
-**Goal:** Build a Student Enrollment Request form using template-driven forms, add built-in validation (`required`, `minlength`, `email`), display contextual error messages, and handle form submission and reset.
-
-**Steps:**
-1. Generate `EnrollmentFormComponent`: `ng generate component pages/enrollment-form`.
-2. Import `FormsModule` in component imports.
-3. Construct template-driven form using `#enrollForm="ngForm"` and `(ngSubmit)="onSubmit(enrollForm)"`.
-4. Add input fields: `studentName`, `studentEmail`, `courseId`, `preferredSemester`, `agreeToTerms`.
-5. Add validation error messages and submit/reset button handlers.
-
 ```bash
 ng generate component pages/enrollment-form
 ```
@@ -30,7 +21,6 @@ export class EnrollmentFormComponent {
 
   onSubmit(form: NgForm): void {
     if (form.valid) {
-      console.log('Form Submitted!', form.value);
       this.submitted = true;
     }
   }

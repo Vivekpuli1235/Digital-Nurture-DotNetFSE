@@ -1,18 +1,5 @@
 # Hands-On 1: Environment Setup, Project Structure & First Component
 
-**Goal:** Create the Angular workspace, understand the project structure, and generate the core page components for the Student Course Portal.
-
-**Steps:**
-1. Scaffold project: `ng new student-course-portal --routing --style=css`.
-2. Generate core components:
-   - `ng generate component components/header`
-   - `ng generate component pages/home`
-   - `ng generate component pages/course-list`
-   - `ng generate component pages/student-profile`
-3. Update `HeaderComponent` template with navigation links.
-4. Update `HomeComponent` template with welcome banner and stats.
-5. Add `<app-header>` and `<router-outlet>` to `app.component.html`.
-
 ```bash
 npm install -g @angular/cli
 ng new student-course-portal --routing --style=css

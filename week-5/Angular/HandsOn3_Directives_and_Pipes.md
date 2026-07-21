@@ -1,13 +1,5 @@
 # Hands-On 3: Directives & Pipes — Built-in and Custom
 
-**Goal:** Use structural directives (`*ngIf`, `*ngFor` with `trackBy`, `*ngSwitch`), attribute directives (`[ngClass]`, `[ngStyle]`), custom attribute directive (`HighlightDirective`), and custom pipe (`CreditLabelPipe`).
-
-**Steps:**
-1. Create `HighlightDirective`: `ng generate directive directives/highlight`.
-2. Create `CreditLabelPipe`: `ng generate pipe pipes/credit-label`.
-3. Update `CourseCardComponent` to use `ngClass`, `ngStyle`, `*ngSwitch`, custom directive, and custom pipe.
-4. Update `CourseListComponent` to use `*ngIf`, `*ngFor` with `trackBy`, and `ng-template #noCourses`.
-
 ```bash
 ng generate directive directives/highlight
 ng generate pipe pipes/credit-label

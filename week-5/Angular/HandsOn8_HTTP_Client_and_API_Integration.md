@@ -1,13 +1,5 @@
 # Hands-On 8: HTTP Client — API Integration, Observables & Interceptors
 
-**Goal:** Integrate Angular `HttpClient` with REST API (JSON Server), use RxJS operators (`map`, `catchError`, `tap`, `retry`, `switchMap`), and build HTTP interceptors (`auth`, `error-handler`, `loading`).
-
-**Steps:**
-1. Install and start `json-server`: `npm install -g json-server`, `json-server --watch db.json --port 3000`.
-2. Refactor `CourseService` to use `HttpClient` for GET, POST, PUT, DELETE.
-3. Apply RxJS operators for data transformation, side effects, retry logic, and error handling.
-4. Implement HTTP Interceptors (`AuthInterceptor`, `ErrorHandlerInterceptor`, `LoadingInterceptor`).
-
 ```bash
 npm install -g json-server
 json-server --watch db.json --port 3000
@@ -27,7 +19,7 @@ json-server --watch db.json --port 3000
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
-import { map, catchError, tap, retry, switchMap } from 'rxjs/operators';
+import { map, catchError, retry } from 'rxjs/operators';
 import { Course } from '../models/course.model';
 
 @Injectable({
@@ -40,13 +32,9 @@ export class CourseService {
 
   getCourses(): Observable<Course[]> {
     return this.http.get<Course[]>(this.apiUrl).pipe(
-      tap(courses => console.log('Courses loaded:', courses.length)),
       map(courses => courses.filter(c => c.credits > 0)),
       retry(2),
-      catchError(err => {
-        console.error('HTTP Error:', err);
-        return throwError(() => new Error('Failed to load courses. Please try again.'));
-      })
+      catchError(err => throwError(() => new Error('Failed to load courses. Please try again.')))
     );
   }
 
@@ -87,14 +75,7 @@ import { catchError, throwError } from 'rxjs';
 
 export const errorHandlerInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
-    catchError(error => {
-      if (error.status === 401) {
-        console.error('Unauthorized request - redirecting to login');
-      } else if (error.status === 500) {
-        console.error('Server error occurred');
-      }
-      return throwError(() => error);
-    })
+    catchError(error => throwError(() => error))
   );
 };
 ```
